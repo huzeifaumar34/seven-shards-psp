@@ -1,0 +1,8 @@
+# Chaves de texto (UTF-8). O código usa só as chaves; a fonte com acentos entra no M1.
+TXT_MORTE=VOCÊ MORREU
+TXT_FASE_CONCLUIDA=FASE CONCLUÍDA
+TXT_FOGUEIRA=A fogueira queima. Você respira.
+TXT_NOVO_JOGO=NOVO JOGO
+TXT_CONTINUAR=CONTINUAR
+TXT_TENTAR_DE_NOVO=TENTAR DE NOVO
+TXT_VOLTAR_AO_MAPA=VOLTAR AO MAPA

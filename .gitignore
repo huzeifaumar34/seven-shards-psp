@@ -1,0 +1,4 @@
+build/
+build-teste/
+dist/
+*.o

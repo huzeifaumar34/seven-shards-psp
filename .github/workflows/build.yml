@@ -1,0 +1,27 @@
+name: Build PSP
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/pspdev/pspdev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar
+        run: psp-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Compilar
+        run: cmake --build build -j
+      - name: Empacotar
+        run: |
+          mkdir -p dist/PSP/GAME/SevenShards
+          cp build/EBOOT.PBP dist/PSP/GAME/SevenShards/
+          cp -r assets dist/PSP/GAME/SevenShards/assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SevenShards-PSP
+          path: dist

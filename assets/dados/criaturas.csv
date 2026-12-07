@@ -1,0 +1,4 @@
+# nome,hp,atk,def,xp,comportamento,vel,largura,altura
+# Valores do Mundo 1 (seção 4 do design). Comportamentos implementados: andar, parado.
+rato_peste,20,12,2,5,andar,55,14,10
+espantalho,30,15,4,8,parado,0,14,30
