@@ -73,8 +73,13 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
         return 1;
     }
+#ifdef SS_PSP
+    const int escalaJanela = 1;   // a tela do PSP é 480x272; janela maior mostra só o canto superior esquerdo
+#else
+    const int escalaJanela = 2;
+#endif
     SDL_Window* janela = SDL_CreateWindow("Seven Shards", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
-                                          TELA_L * 2, TELA_A * 2, SDL_WINDOW_SHOWN);
+                                          TELA_L * escalaJanela, TELA_A * escalaJanela, SDL_WINDOW_SHOWN);
     SDL_Renderer* rend = janela ? SDL_CreateRenderer(janela, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC) : nullptr;
     if (!rend) { std::fprintf(stderr, "janela/renderer: %s\n", SDL_GetError()); SDL_Quit(); return 1; }
     SDL_RenderSetLogicalSize(rend, TELA_L, TELA_A);
